@@ -51,6 +51,13 @@ class EducationEntry(Strict):
     dates: str
 
 
+class FamiliarSkill(Strict):
+    """Known from courses or study, not used in work or projects: never claimed as experience."""
+
+    skill: str
+    source: str
+
+
 class Profile(Strict):
     name: str
     source: str | None = None
@@ -59,6 +66,7 @@ class Profile(Strict):
     total_experience_years: float
     skills: dict[str, list[str]]
     certifications: list[str] = []
+    familiar: list[FamiliarSkill] = []
     education: list[EducationEntry] = []
     experiences: list[Experience] = Field(min_length=1)
 
@@ -73,7 +81,11 @@ class Profile(Strict):
         return next((e for e in self.experiences if e.id == exp_id), None)
 
     def all_skills(self) -> list[str]:
+        """Skills used in work or projects. Familiar (course-only) skills are not included."""
         return [s for group in self.skills.values() for s in group] + self.certifications
+
+    def familiar_skills(self) -> list[str]:
+        return [f.skill for f in self.familiar]
 
     def full_text(self) -> str:
         """The whole profile as evidence, for text that cites no single entry (the summary)."""

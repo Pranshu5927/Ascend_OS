@@ -160,11 +160,20 @@ def check_resume(resume: Resume, profile: Profile) -> list[Issue]:
                 issues += check_claim(f"{title}. {item.text}", evidence, vocab, path, " + ".join(item.evidence_ids))
 
     known = {s.lower() for s in profile.all_skills()} | {t.lower() for e in profile.experiences for t in e.tech}
+    familiar = {s.lower() for s in profile.familiar_skills()}
     for i, group in enumerate(resume.skills):
+        familiar_group = "familiar" in group.label.lower()
         for item in group.items:
-            if item.lower() not in known:
-                issues.append(Issue(f"skills[{i}]", "skill", f"Skill '{item}' is not in the profile.",
-                                    "List only skills from the profile's skills or an entry's tech."))
+            if item.lower() in known:
+                continue
+            if item.lower() in familiar:
+                if not familiar_group:
+                    issues.append(Issue(f"skills[{i}]", "skill",
+                                        f"'{item}' is only known from courses, not used in work or projects.",
+                                        "Move it to a group labelled 'Familiar with', or remove it."))
+                continue
+            issues.append(Issue(f"skills[{i}]", "skill", f"Skill '{item}' is not in the profile.",
+                                "List only skills from the profile's skills or an entry's tech."))
     return issues
 
 

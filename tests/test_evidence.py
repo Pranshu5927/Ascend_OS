@@ -63,6 +63,18 @@ def test_skill_not_in_profile(resume, profile):
     assert rules(check_resume(resume, profile)) == ["skill"]
 
 
+def test_familiar_skills_only_under_a_familiar_heading(resume, profile):
+    from ascend.profile import FamiliarSkill
+    from ascend.resume import SkillGroup
+    profile.familiar = [FamiliarSkill(skill="PyTorch", source="course")]
+    resume.skills[0].items.append("PyTorch")
+    issues = check_resume(resume, profile)
+    assert rules(issues) == ["skill"] and "only known from courses" in issues[0].message
+    resume.skills[0].items.remove("PyTorch")
+    resume.skills.append(SkillGroup(label="Familiar with", items=["PyTorch"]))
+    assert check_resume(resume, profile) == []
+
+
 def test_summary_is_checked_against_whole_profile(resume, profile):
     resume.summary = "Data Scientist with 3 years using Python, LangChain and Kubernetes; cut churn 8%."
     issues = check_resume(resume, profile)
