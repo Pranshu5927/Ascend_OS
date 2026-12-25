@@ -163,6 +163,7 @@ class LLMCall(Base):
     response: Mapped[str] = mapped_column(Text)
     tokens_in: Mapped[int]
     tokens_out: Mapped[int]
+    tokens_cached: Mapped[int] = mapped_column(default=0)
     cost_usd: Mapped[float | None]
     latency_ms: Mapped[int]
     attempt: Mapped[int]

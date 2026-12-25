@@ -18,8 +18,9 @@ T = TypeVar("T", bound=BaseModel)
 
 @dataclass
 class Usage:
-    tokens_in: int = 0
+    tokens_in: int = 0  # includes tokens_cached
     tokens_out: int = 0
+    tokens_cached: int = 0
 
 
 # (model, messages, options) -> (reply text, usage). Swapped for a fake in tests.
@@ -62,10 +63,11 @@ def openai_transport(api_key: str) -> Transport:
             response = client.chat.completions.create(model=model, messages=messages, **kwargs)
         except openai.APIError as e:
             raise LLMError(f"OpenAI request failed ({type(e).__name__}): {str(e)[:300]}") from e
-        usage = response.usage
+        u = response.usage
+        cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", 0) or 0
         return (
             response.choices[0].message.content or "",
-            Usage(usage.prompt_tokens if usage else 0, usage.completion_tokens if usage else 0),
+            Usage(u.prompt_tokens if u else 0, u.completion_tokens if u else 0, cached),
         )
 
     return send
@@ -130,8 +132,9 @@ class LLM:
             start = time.perf_counter()
             text, usage = self.transport(model, convo, options)
             ms = int((time.perf_counter() - start) * 1000)
-            call_cost = cost_usd(model, usage.tokens_in, usage.tokens_out)
-            total = Usage(total.tokens_in + usage.tokens_in, total.tokens_out + usage.tokens_out)
+            call_cost = cost_usd(model, usage.tokens_in, usage.tokens_out, usage.tokens_cached)
+            total = Usage(total.tokens_in + usage.tokens_in, total.tokens_out + usage.tokens_out,
+                          total.tokens_cached + usage.tokens_cached)
             cost = None if cost is None or call_cost is None else cost + call_cost
             latency += ms
 
@@ -168,7 +171,8 @@ class LLM:
         if self.recorder:
             self.recorder({
                 "purpose": purpose, "model": model, "messages": messages, "response": text,
-                "tokens_in": usage.tokens_in, "tokens_out": usage.tokens_out, "cost_usd": cost,
+                "tokens_in": usage.tokens_in, "tokens_out": usage.tokens_out,
+                "tokens_cached": usage.tokens_cached, "cost_usd": cost,
                 "latency_ms": ms, "attempt": attempt, "valid": not errors, "errors": errors,
             })
 

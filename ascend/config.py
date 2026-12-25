@@ -16,11 +16,12 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     tavily_api_key: str = ""
 
-    # Models. Chosen after checking what the key can use (python -m ascend.llm.check_models).
-    orchestrator_model: str = "gpt-5.4-mini"
-    writer_model: str = "gpt-5.4-mini"
-    utility_model: str = "gpt-5.4-mini"
-    grader_models: Annotated[list[str], NoDecode] = ["gpt-5.4-mini"]
+    # Models, chosen 2026-12-25 after probing what the key can use (python -m ascend.llm.check_models).
+    orchestrator_model: str = "gpt-6.1-terra"  # many short steps; cheap cached history
+    writer_model: str = "gpt-6.2-sol"  # resume tailoring and claim checks: quality matters most
+    utility_model: str = "gpt-6-luna"  # extraction, summaries, email sorting
+    # Three model families, so graders do not share one model's blind spots.
+    grader_models: Annotated[list[str], NoDecode] = ["gpt-6.1-terra", "gpt-5.4-mini", "gpt-4.1-mini"]
 
     # Agent limits
     max_steps: int = 30

@@ -58,6 +58,12 @@ def test_cost_and_recorder():
     assert calls[0]["errors"] and calls[1]["attempt"] == 2
 
 
+def test_cached_tokens_are_billed_at_the_cached_rate():
+    full = cost_usd("gpt-5.4-mini", 1_000_000, 0)
+    cached = cost_usd("gpt-5.4-mini", 1_000_000, 0, tokens_cached=1_000_000)
+    assert full == pytest.approx(0.75) and cached == pytest.approx(0.075)
+
+
 def test_unknown_price_is_none_not_zero():
     assert cost_usd("no-such-model", 10, 10) is None
     llm, _ = fake_llm({"score": 3, "reason": "x"})
