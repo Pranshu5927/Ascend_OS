@@ -16,3 +16,4 @@ __pycache__/
 # Local tools and output
 .tools/
 output/
+storage/

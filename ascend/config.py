@@ -1,0 +1,55 @@
+"""Settings, read from environment variables or the .env file at the repo root."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from pydantic import field_validator
+from typing import Annotated
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", env_file_encoding="utf-8", extra="ignore")
+
+    openai_api_key: str = ""
+    tavily_api_key: str = ""
+
+    # Models. Chosen after checking what the key can use (python -m ascend.llm.check_models).
+    orchestrator_model: str = "gpt-5.4-mini"
+    writer_model: str = "gpt-5.4-mini"
+    utility_model: str = "gpt-5.4-mini"
+    grader_models: Annotated[list[str], NoDecode] = ["gpt-5.4-mini"]
+
+    # Agent limits
+    max_steps: int = 30
+    max_resume_versions: int = 4
+    max_cost_usd: float = 0.50
+    max_run_seconds: int = 480
+    ceiling_margin: float = 0.5  # accept a resume whose median grade >= profile rating - this
+
+    # Paths
+    data_dir: Path = ROOT / "data"
+    storage_dir: Path = ROOT / "storage"
+    database_url: str = ""
+
+    @field_validator("grader_models", mode="before")
+    @classmethod
+    def _split(cls, value):
+        if isinstance(value, str):
+            return [m.strip() for m in value.split(",") if m.strip()]
+        return value
+
+    @property
+    def db_url(self) -> str:
+        return self.database_url or f"sqlite:///{(self.storage_dir / 'ascend.db').as_posix()}"
+
+    @property
+    def private_dir(self) -> Path:
+        return self.data_dir / "private"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

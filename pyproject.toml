@@ -7,14 +7,25 @@ name = "ascend-os"
 version = "0.1.0"
 description = "The operating system for your career"
 requires-python = ">=3.13"
-dependencies = ["jinja2>=3.1", "pydantic>=2.12", "pypdf>=6"]
+dependencies = [
+    "jinja2>=3.1",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.16",
+    "pypdf>=6",
+    "openai>=3.76",
+    "httpx>=0.29",
+    "fastapi>=0.168",
+    "uvicorn[standard]>=0.58",
+    "sqlalchemy>=2.1",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=9", "pytest-xdist>=3.8", "fonttools>=4.60", "pypdfium2>=5", "pillow>=12"]
 
-[tool.setuptools]
-packages = ["ascend"]
+[tool.setuptools.packages.find]
+include = ["ascend*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-n 4"
+addopts = "-n 4 -m 'not live'"
+markers = ["live: calls real APIs and costs money (run with -m live)"]
