@@ -28,6 +28,8 @@ class Experience(Strict):
     tech: list[str] = []
     impact: str | None = None
     skills_demonstrated: list[str] = []
+    # Where a fact comes from when public material does not show it, e.g. "confirmed by the user".
+    evidence_note: str | None = None
 
     @model_validator(mode="after")
     def _work_needs_company(self):
