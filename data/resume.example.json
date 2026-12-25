@@ -1,0 +1,41 @@
+{
+  "name": "Example Candidate",
+  "contact": {
+    "location": "Singapore",
+    "phone": "+65 0000 0000",
+    "email": "candidate@example.com",
+    "links": [{ "label": "GitHub", "url": "https://github.com/example" }]
+  },
+  "summary": "Data Scientist moving into GenAI engineering.",
+  "experience": [
+    {
+      "company": "Acme Bank",
+      "location": "Singapore",
+      "roles": [
+        {
+          "title": "Data Scientist",
+          "dates": "2021 - 2024",
+          "bullets": [
+            {
+              "evidence_ids": ["ACME_CHURN"],
+              "headline": ["Customer Churn", "Gradient Boosting", "8% lower churn in pilot"],
+              "details": ["Built and deployed a gradient-boosted churn model with weekly batch scoring."]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "evidence_ids": ["SIDE_RAG"],
+      "name": "Notes Q&A",
+      "url": "https://github.com/example/notes-qa",
+      "text": "Retrieval-augmented Q&A app over personal notes. Python, LangChain, FAISS."
+    }
+  ],
+  "skills": [{ "label": "Languages & Data", "items": ["Python", "SQL", "Airflow", "AWS"] }],
+  "education": [
+    { "institution": "Example University", "location": "Singapore", "degree": "B.Tech, Computer Science", "dates": "2015 - 2019" }
+  ]
+}

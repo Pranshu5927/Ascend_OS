@@ -1,0 +1,18 @@
+# Private: never commit
+.env
+.env.*
+!.env.example
+data/private/
+*.db
+*.sqlite*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Local tools and output
+.tools/
+output/
