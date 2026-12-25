@@ -1,0 +1,16 @@
+{
+  "target_roles": ["Data Scientist", "Decision Scientist"],
+  "secondary_roles": ["Applied AI Engineer"],
+  "target_locations": ["Singapore"],
+  "target_industries": ["Fintech", "Payments"],
+  "target_companies": ["Acme Pay"],
+  "salary_currency": "SGD",
+  "salary_floor_annual": 80000,
+  "salary_target_annual": 100000,
+  "goals_1y": ["Move to a data science role in Singapore"],
+  "goals_3y": ["Own the models behind a product's core decisions"],
+  "goals_5y": ["Lead an applied ML team"],
+  "must_haves": ["Employment pass sponsorship"],
+  "deal_breakers": ["Pure reporting or dashboard-only roles"],
+  "notes": "Example only. Copy to data/private/goals.json and make it yours."
+}

@@ -1,28 +1,40 @@
 {
   "name": "Example Candidate",
+  "location": "Singapore",
   "headline": "Data Scientist moving into GenAI engineering",
-  "skills": ["Python", "SQL", "scikit-learn", "Airflow", "AWS"],
-  "education": [{ "degree": "B.Tech, Computer Science", "institution": "Example University", "year": 2019 }],
+  "total_experience_years": 3,
+  "skills": {
+    "languages_and_data": ["Python", "SQL", "Airflow"],
+    "ml_and_genai": ["scikit-learn", "XGBoost", "LangChain", "FAISS"],
+    "cloud": ["AWS"]
+  },
+  "certifications": [],
+  "education": [
+    { "institution": "Example University", "degree": "B.Tech, Computer Science", "dates": "2015 - 2019" }
+  ],
   "experiences": [
     {
       "id": "ACME_CHURN",
+      "type": "work",
       "company": "Acme Bank",
       "role": "Data Scientist",
-      "dates": "2021-2024",
+      "dates": "2021 - 2024",
       "problem": "Customer churn was only noticed after accounts closed.",
       "what_i_did": "Built and deployed a gradient-boosted churn model with weekly batch scoring.",
       "tech": ["Python", "XGBoost", "SQL", "Airflow"],
-      "impact": "Retention campaigns targeted with the model cut churn by 8% in the pilot segment."
+      "impact": "Retention campaigns targeted with the model cut churn by 8% in the pilot segment.",
+      "skills_demonstrated": ["Churn modelling", "Batch scoring"]
     },
     {
       "id": "SIDE_RAG",
-      "company": null,
-      "role": "Personal project",
+      "type": "personal_project",
+      "role": "Notes Q&A",
       "dates": "2025",
       "problem": "Searching my own notes was slow.",
       "what_i_did": "Built a retrieval-augmented Q&A app over my notes with embeddings and a vector store.",
       "tech": ["Python", "LangChain", "FAISS", "Gemini API"],
-      "impact": "Working prototype; no production users."
+      "impact": "Working prototype; no production users.",
+      "skills_demonstrated": ["RAG"]
     }
   ]
 }
