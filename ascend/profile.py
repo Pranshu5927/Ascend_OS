@@ -85,23 +85,48 @@ class Profile(Strict):
         return json.dumps(self.model_dump(exclude_none=True), ensure_ascii=False, indent=1)
 
 
+class SalaryExpectation(Strict):
+    """Annual figures in one market's currency."""
+
+    market: str  # e.g. "Singapore", "India"
+    currency: str  # ISO code, e.g. SGD, INR
+    basis: str = "base"  # base salary, or "ctc" (India quotes total cost to company)
+    floor_annual: float
+    target_min_annual: float
+    target_max_annual: float | None = None  # None means "or more"
+    total_comp_min_annual: float | None = None
+    total_comp_max_annual: float | None = None  # None means "or more"
+
+
 class Goals(Strict):
     """What the user wants from their career, so roles can be judged against it."""
 
-    target_roles: list[str]
-    secondary_roles: list[str] = []
-    target_locations: list[str]
+    objective: str
+    target_roles: list[str] = Field(min_length=1, description="In order of preference")
+    role_notes: list[str] = []  # how to trade off title, role quality and company
+    primary_locations: list[str] = Field(min_length=1)
+    secondary_locations: list[str] = []
+    excluded_locations: list[str] = []
+    remote: str | None = None
+    priority_companies: list[str] = []
+    target_company_categories: list[str] = []
+    company_types: list[str] = Field(default_factory=list, description="In order of preference")
+    company_notes: list[str] = []
     target_industries: list[str] = []
-    target_companies: list[str] = []
-    salary_currency: str
-    salary_floor_annual: float | None = None
-    salary_target_annual: float | None = None
-    goals_1y: list[str] = []
-    goals_3y: list[str] = []
-    goals_5y: list[str] = []
+    salary: list[SalaryExpectation] = []
+    salary_notes: list[str] = []
+    vision_3y: list[str] = []
+    vision_5y: list[str] = []
     must_haves: list[str] = []
     deal_breakers: list[str] = []
+    timing: list[str] = []
     notes: str | None = None
+
+    def salary_for(self, currency: str) -> SalaryExpectation | None:
+        return next((s for s in self.salary if s.currency.upper() == currency.upper()), None)
+
+    def for_prompt(self) -> str:
+        return json.dumps(self.model_dump(exclude_none=True), ensure_ascii=False, indent=1)
 
 
 def _private(name: str) -> Path:

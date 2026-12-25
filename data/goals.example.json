@@ -1,16 +1,48 @@
 {
-  "target_roles": ["Data Scientist", "Decision Scientist"],
-  "secondary_roles": ["Applied AI Engineer"],
-  "target_locations": ["Singapore"],
-  "target_industries": ["Fintech", "Payments"],
-  "target_companies": ["Acme Pay"],
-  "salary_currency": "SGD",
-  "salary_floor_annual": 80000,
-  "salary_target_annual": 100000,
-  "goals_1y": ["Move to a data science role in Singapore"],
-  "goals_3y": ["Own the models behind a product's core decisions"],
-  "goals_5y": ["Lead an applied ML team"],
-  "must_haves": ["Employment pass sponsorship"],
-  "deal_breakers": ["Pure reporting or dashboard-only roles"],
+  "objective": "Grow into a senior data scientist role in fintech.",
+  "target_roles": [
+    "Data Scientist",
+    "Applied AI Engineer"
+  ],
+  "role_notes": [
+    "Prefer real modelling work over title."
+  ],
+  "primary_locations": [
+    "Singapore"
+  ],
+  "secondary_locations": [],
+  "excluded_locations": [],
+  "priority_companies": [
+    "Acme Pay"
+  ],
+  "target_industries": [
+    "Fintech",
+    "Payments"
+  ],
+  "salary": [
+    {
+      "market": "Singapore",
+      "currency": "SGD",
+      "basis": "base",
+      "floor_annual": 80000,
+      "target_min_annual": 95000,
+      "target_max_annual": 110000
+    }
+  ],
+  "vision_3y": [
+    "Own the models behind a product's core decisions"
+  ],
+  "vision_5y": [
+    "Lead an applied ML team"
+  ],
+  "must_haves": [
+    "Employment pass sponsorship"
+  ],
+  "deal_breakers": [
+    "Pure reporting or dashboard-only roles"
+  ],
+  "timing": [
+    "Within 12 months"
+  ],
   "notes": "Example only. Copy to data/private/goals.json and make it yours."
 }
