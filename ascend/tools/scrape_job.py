@@ -3,6 +3,8 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 from ascend.agent.state import RunState
+from ascend.db.models import Job
+from ascend.db.session import session
 from ascend.scrape import ScrapeError, get_posting
 from ascend.tools.common import job_row, untrusted, update_job
 from ascend.tools.registry import Tool, ToolError
@@ -64,9 +66,16 @@ def run(args: Args, state: RunState) -> dict:
     posting = result.data
     state.artifacts["job"] = posting
     state.artifacts["jd_text"] = text
-    update_job(state, url=url or job.url, company=posting.company, role=posting.role, city=posting.city,
-               country=posting.country, salary_posted=posting.salary_posted, jd_text=text,
-               posting=posting.model_dump())
+    fields = dict(company=posting.company, role=posting.role, city=posting.city, country=posting.country,
+                  salary_posted=posting.salary_posted, jd_text=text, posting=posting.model_dump())
+    if url and not job.url:  # the URL is set when the job is created; only fill it in if missing
+        with session() as s:
+            other = s.query(Job).filter(Job.user_id == job.user_id, Job.url == url, Job.id != job.id).first()
+        if other:
+            raise ToolError(f"This posting was already added as job {other.id} ({other.company}, {other.role}). "
+                            "Stop and tell the user.")
+        fields["url"] = url
+    update_job(state, **fields)
     return {
         "source": method,
         "company": posting.company, "role": posting.role, "city": posting.city, "country": posting.country,

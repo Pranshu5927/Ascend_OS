@@ -34,6 +34,7 @@ SYSTEM = """You match job requirements to a candidate's recorded experience. Be 
 - partial: related or lighter evidence (a similar tool, a smaller scale, a personal project for a work requirement).
 - gap: nothing in the profile supports it. Never stretch evidence to avoid a gap.
 For strong and partial, cite experience ids and copy a short evidence_quote word for word from one cited entry.
+Degree and certification requirements are matched with the ids EDUCATION and CERTIFICATIONS.
 Return exactly one item per requirement, in the order given, with the requirement text unchanged.
 'Code-found technology matches' are verified facts you can rely on."""
 
@@ -52,7 +53,17 @@ def code_hints(reqs: list[str], prof: Profile, vocab: Vocabulary) -> list[str]:
     return hints
 
 
+def evidence_sources(prof: Profile) -> dict[str, str]:
+    """Citable evidence: every experience entry, plus education and certifications."""
+    sources = {e.id: e.evidence_text() for e in prof.experiences}
+    sources["EDUCATION"] = "\n".join(f"{e.degree}, {e.institution}, {e.grade or ''}, {e.dates}" for e in prof.education)
+    sources["CERTIFICATIONS"] = "\n".join(prof.certifications)
+    return sources
+
+
 def checker(reqs: list[tuple[str, str]], prof: Profile):
+    sources = evidence_sources(prof)
+
     def check(result: Matches) -> list[str]:
         errors = []
         got = [norm(m.requirement) for m in result.matches]
@@ -69,11 +80,11 @@ def checker(reqs: list[tuple[str, str]], prof: Profile):
             if not m.experience_ids:
                 errors.append(f"matches.{i} ({m.requirement}): {m.status} needs at least one experience id")
                 continue
-            unknown = [x for x in m.experience_ids if prof.by_id(x) is None]
+            unknown = [x for x in m.experience_ids if x not in sources]
             if unknown:
                 errors.append(f"matches.{i}: unknown experience ids {unknown}")
                 continue
-            evidence = norm(" ".join(prof.by_id(x).evidence_text() for x in m.experience_ids))
+            evidence = norm(" ".join(sources[x] for x in m.experience_ids))
             if not m.evidence_quote or norm(m.evidence_quote) not in evidence:
                 errors.append(f"matches.{i} ({m.requirement}): evidence_quote must be copied exactly from "
                               f"{', '.join(m.experience_ids)}")

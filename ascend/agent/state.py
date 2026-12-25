@@ -1,5 +1,6 @@
 """What a run knows so far. Tools read and write it; preconditions are checked against it."""
 
+import threading
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -24,12 +25,14 @@ class RunState:
     cost_usd: float = 0.0
     cost_unknown: bool = False
     started: float = field(default_factory=time.monotonic)
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def elapsed(self) -> float:
         return time.monotonic() - self.started
 
     def add_cost(self, cost: float | None) -> None:
-        if cost is None:
-            self.cost_unknown = True
-        else:
-            self.cost_usd += cost
+        with self._lock:  # graders run in parallel threads
+            if cost is None:
+                self.cost_unknown = True
+            else:
+                self.cost_usd += cost

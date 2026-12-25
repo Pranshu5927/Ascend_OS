@@ -45,6 +45,14 @@ def test_scrape_url_success(make_state, monkeypatch):
     assert out.ok and out.result["source"] == "jsonld"
 
 
+def test_scrape_never_steals_another_jobs_url(make_state, monkeypatch):
+    monkeypatch.setattr(scrape_job, "get_posting", lambda url: Page(url, "jsonld", "Title: Data Scientist ..."))
+    first, _ = make_state(url="https://careers.acme.example/1")
+    second, _ = make_state(EXTRACTED)  # created from pasted text, no URL yet
+    out = REGISTRY.execute("scrape_job", {"url": "https://careers.acme.example/1"}, second)
+    assert out.kind == "failed" and f"already added as job {first.job_id}" in out.result["error"]
+
+
 def matches(quote_for_python="Python"):
     return {"matches": [
         {"requirement": "Python", "kind": "must", "status": "strong", "experience_ids": ["ACME_CHURN"],
@@ -55,6 +63,18 @@ def matches(quote_for_python="Python"):
         {"requirement": "RAG", "kind": "nice", "status": "partial", "experience_ids": ["SIDE_RAG"],
          "evidence_quote": "retrieval-augmented Q&A app", "note": "Personal project only."},
     ]}
+
+
+def test_degree_requirements_can_cite_education(make_state):
+    from ascend.tools.match_skills import Matches, checker
+    from tests.conftest import ROOT  # noqa: F401
+    state, _ = make_state()
+    prof = state.artifacts["profile"]
+    reqs = [("Bachelor's degree in Computer Science", "must")]
+    ok = Matches(matches=[{"requirement": reqs[0][0], "kind": "must", "status": "strong",
+                           "experience_ids": ["EDUCATION"], "evidence_quote": "B.Tech, Computer Science",
+                           "note": "Has the degree."}])
+    assert checker(reqs, prof)(ok) == []
 
 
 def test_match_requires_scrape_first(make_state):

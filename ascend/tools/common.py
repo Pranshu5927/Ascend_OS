@@ -54,3 +54,23 @@ def need(state: RunState, *names: str) -> str | None:
     if missing:
         return f"call {' and '.join(missing)} first."
     return None
+
+
+JD_BRIEF_CHARS = 8000
+
+
+def job_brief(state: RunState) -> str:
+    """The job as the graders and judges see it: extracted fields, then the original text as data."""
+    posting = state.artifacts["job"]
+    lines = [
+        f"Role: {posting.role} at {posting.company}",
+        f"Location: {', '.join(x for x in (posting.city, posting.country) if x) or 'not stated'}"
+        + (f" ({posting.work_mode})" if posting.work_mode else ""),
+        f"Years asked: {posting.years_required or 'not stated'}; seniority: {posting.seniority or 'not stated'}",
+        f"Salary posted: {posting.salary_posted or 'not stated'}",
+        "Must have:\n" + "\n".join(f"- {r}" for r in posting.must_have),
+    ]
+    if posting.nice_to_have:
+        lines.append("Nice to have:\n" + "\n".join(f"- {r}" for r in posting.nice_to_have))
+    lines.append(untrusted("job posting", state.artifacts.get("jd_text", "")[:JD_BRIEF_CHARS]))
+    return "\n".join(lines)
