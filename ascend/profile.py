@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ascend.config import get_settings
+from ascend.resume import Resume
 
 
 class Strict(BaseModel):
@@ -151,6 +152,11 @@ def load_profile(path: Path | None = None) -> Profile:
 
 def load_goals(path: Path | None = None) -> Goals:
     return Goals.model_validate_json((path or _private("goals.json")).read_text(encoding="utf-8"))
+
+
+def load_base_resume(path: Path | None = None) -> Resume:
+    """The user's own resume: contact details, education and locations are copied from it."""
+    return Resume.model_validate_json((path or _private("resume.json")).read_text(encoding="utf-8"))
 
 
 def slug(text: str) -> str:

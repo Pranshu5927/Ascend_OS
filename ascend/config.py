@@ -30,12 +30,19 @@ class Settings(BaseSettings):
     max_run_seconds: int = 480
     ceiling_margin: float = 0.5  # accept a resume whose median grade >= profile rating - this
 
+    # Email refresh
+    email_apply_confidence: float = 0.7  # below this a status change is only suggested
+    max_emails_per_refresh: int = 40
+
+    # API
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000", "http://127.0.0.1:3000"]
+
     # Paths
     data_dir: Path = ROOT / "data"
     storage_dir: Path = ROOT / "storage"
     database_url: str = ""
 
-    @field_validator("grader_models", mode="before")
+    @field_validator("grader_models", "cors_origins", mode="before")
     @classmethod
     def _split(cls, value):
         if isinstance(value, str):
@@ -49,6 +56,15 @@ class Settings(BaseSettings):
     @property
     def private_dir(self) -> Path:
         return self.data_dir / "private"
+
+    @property
+    def gmail_client_file(self) -> Path:
+        """The OAuth desktop client downloaded from Google Cloud."""
+        return self.private_dir / "gmail_client.json"
+
+    @property
+    def gmail_token_file(self) -> Path:
+        return self.storage_dir / "gmail_token.json"
 
 
 @lru_cache

@@ -19,10 +19,14 @@ dependencies = [
     "sqlalchemy>=2.1",
     "trafilatura>=2.4",
     "playwright>=1.66",
+    "pypdfium2>=5",
+    "pillow>=12",
+    "google-api-python-client>=2.150",
+    "google-auth-oauthlib>=1.2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9", "pytest-xdist>=3.8", "fonttools>=4.60", "pypdfium2>=5", "pillow>=12"]
+dev = ["pytest>=9", "pytest-xdist>=3.8", "fonttools>=4.60"]
 
 [tool.setuptools.packages.find]
 include = ["ascend*"]

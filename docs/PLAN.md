@@ -1,6 +1,6 @@
 # Ascend OS: technical plan, v2 (EAG Assignment 3)
 
-Status: planning, 2026-12-25. Nothing below is built yet except the LaTeX renderer (v1 phase 1).
+Status, 2026-12-25: all build phases (0-10) are done. Built: the job agent with save_card and salary research, the CLI, the FastAPI API with SSE run streaming, the Next.js dashboard (DESIGN.md), the Gmail email agent, injection tests, the 10-JD eval (6/10 in range, Spearman 0.73, $0.35; see logs/a3/eval_jd_fit.md), export_run with redaction, and 3 example runs in logs/a3/. Left for the user: Gmail OAuth client and a live email test, the video, choosing demo URLs, making the repo public.
 Replaces [archive/PLAN-v1-resume-cli.md](archive/PLAN-v1-resume-cli.md). Scope and principles are in [SPEC.md](SPEC.md).
 
 ## 1. What we are building
@@ -196,6 +196,7 @@ Pasted text skips steps 1–4.
 - Input: JD summary, matched skills, profile rating fixes, your original resume (`data/private/resume.json`) and, when rewriting, the named version plus all its feedback (validation issues, PDF issues, grader fixes).
 - The model writes **content only**: summary, which experiences and projects to include, bullets as `{evidence_ids, headline[], details[]}`, and the order of the skill groups.
 - Code fills in everything factual: name, contact, company names, titles, dates, locations, education. The model never writes LaTeX.
+- Roles (employer, title, dates) come from the profile's work entries, grouped by company and title, newest first; the model writes bullets per role key (`R1`, `R2`, ...) and may cite only that role's entries. The original resume supplies contact details, education, locations and project links, and serves as a style and length reference, because its roles can be out of date.
 - Output: `resume:vN` (a `Resume` object, already defined in `resume.py`).
 
 **7. validate_resume**

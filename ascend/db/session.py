@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -36,12 +36,28 @@ def init_db(url: str | None = None) -> Engine:
         url = settings.db_url
     _engine = make_engine(url)
     Base.metadata.create_all(_engine)
+    _add_missing_columns(_engine)
     _factory = sessionmaker(_engine, expire_on_commit=False)
     with _factory() as s:
         if s.get(User, 1) is None:
             s.add(User(id=1, name="me"))
             s.commit()
     return _engine
+
+
+def _add_missing_columns(engine: Engine) -> None:
+    """create_all makes new tables but never changes old ones. Until there is a real migration tool,
+    add new nullable columns to existing tables so a local database keeps working."""
+    existing = inspect(engine)
+    with engine.begin() as conn:
+        for table in Base.metadata.sorted_tables:
+            if not existing.has_table(table.name):
+                continue
+            have = {c["name"] for c in existing.get_columns(table.name)}
+            for column in table.columns:
+                if column.name not in have and column.nullable:
+                    kind = column.type.compile(dialect=engine.dialect)
+                    conn.execute(text(f'ALTER TABLE {table.name} ADD COLUMN "{column.name}" {kind}'))
 
 
 @contextmanager

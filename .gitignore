@@ -17,3 +17,6 @@ __pycache__/
 .tools/
 output/
 storage/
+
+# Design QA screenshots (local only)
+.impeccable/review/

@@ -1,0 +1,11 @@
+{
+  "northStar": "Datamatics Field",
+  "seed": "4dfca50e",
+  "motion": {
+    "dashed-crawl": "background-position 6px per 0.8s, linear, infinite; disabled under prefers-reduced-motion",
+    "frame-invert": "filter: invert(1) for 140ms, steps(1), once on run end; disabled under prefers-reduced-motion"
+  },
+  "focus": "outline: 1px solid currentColor; outline-offset: 2px",
+  "breakpoints": { "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1280px" },
+  "rules": ["No-Grey", "One Inversion", "Two Sizes"]
+}

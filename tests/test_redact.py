@@ -27,6 +27,7 @@ def test_redacts(text, expected):
     "Jul 2024 - Present; 80+ models; GPT-4.1; 400+ metrics",
     "Salary SGD 96,000 - 120,000 a year",
     "Q3 2025 award; CGPA 9.06",
+    '"fx_date": "2026-12-25", posted 2026-01-09',
 ])
 def test_leaves_ordinary_text_alone(text):
     assert redact(text, **ME) == text

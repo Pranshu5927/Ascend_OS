@@ -1,0 +1,182 @@
+[
+  {
+    "id": "01_grab_ds_payments",
+    "category": "strong",
+    "fit_min": 8,
+    "fit_max": 9,
+    "median": 8.0,
+    "spread": 0.4,
+    "grades": {
+      "gpt-6.1-terra": 8.0,
+      "gpt-5.4-mini": 8.0,
+      "gpt-4.1-mini": 8.4
+    },
+    "in_range": true,
+    "miss": 0.0,
+    "must_coverage": 1.0,
+    "cost_usd": 0.0092,
+    "seconds": 13.4
+  },
+  {
+    "id": "02_airwallex_sds_lending",
+    "category": "strong",
+    "fit_min": 7,
+    "fit_max": 9,
+    "median": 6.6,
+    "spread": 0.8,
+    "grades": {
+      "gpt-6.1-terra": 6.0,
+      "gpt-5.4-mini": 6.8,
+      "gpt-4.1-mini": 6.6
+    },
+    "in_range": false,
+    "miss": 0.4,
+    "must_coverage": 1.0,
+    "cost_usd": 0.0378,
+    "seconds": 15.2
+  },
+  {
+    "id": "03_grab_sds_finserv",
+    "category": "strong",
+    "fit_min": 7,
+    "fit_max": 8,
+    "median": 5.8,
+    "spread": 0.4,
+    "grades": {
+      "gpt-6.1-terra": 5.5,
+      "gpt-5.4-mini": 5.9,
+      "gpt-4.1-mini": 5.8
+    },
+    "in_range": false,
+    "miss": 1.2,
+    "must_coverage": 0.5,
+    "cost_usd": 0.0338,
+    "seconds": 11.3
+  },
+  {
+    "id": "04_h2o_ai_engineer",
+    "category": "adjacent",
+    "fit_min": 6,
+    "fit_max": 8,
+    "median": 7.4,
+    "spread": 0.3,
+    "grades": {
+      "gpt-6.1-terra": 7.4,
+      "gpt-5.4-mini": 7.5,
+      "gpt-4.1-mini": 7.2
+    },
+    "in_range": true,
+    "miss": 0.0,
+    "must_coverage": 0.62,
+    "cost_usd": 0.0381,
+    "seconds": 16.5
+  },
+  {
+    "id": "05_airwallex_sds_onboarding",
+    "category": "adjacent",
+    "fit_min": 6,
+    "fit_max": 8,
+    "median": 5.0,
+    "spread": 0.6,
+    "grades": {
+      "gpt-6.1-terra": 5.0,
+      "gpt-5.4-mini": 5.6,
+      "gpt-4.1-mini": 5.0
+    },
+    "in_range": false,
+    "miss": 1.0,
+    "must_coverage": 0.5,
+    "cost_usd": 0.0346,
+    "seconds": 14.3
+  },
+  {
+    "id": "06_maersk_ai_ml_engineer",
+    "category": "adjacent",
+    "fit_min": 6,
+    "fit_max": 8,
+    "median": 7.5,
+    "spread": 0.7,
+    "grades": {
+      "gpt-6.1-terra": 7.5,
+      "gpt-5.4-mini": 7.9,
+      "gpt-4.1-mini": 7.2
+    },
+    "in_range": true,
+    "miss": 0.0,
+    "must_coverage": 0.79,
+    "cost_usd": 0.0408,
+    "seconds": 20.2
+  },
+  {
+    "id": "07_grab_sds_transaction_platform",
+    "category": "stretch",
+    "fit_min": 5,
+    "fit_max": 7,
+    "median": 6.0,
+    "spread": 1.3,
+    "grades": {
+      "gpt-6.1-terra": 6.0,
+      "gpt-5.4-mini": 6.7,
+      "gpt-4.1-mini": 5.4
+    },
+    "in_range": true,
+    "miss": 0.0,
+    "must_coverage": 0.5,
+    "cost_usd": 0.036,
+    "seconds": 15.0
+  },
+  {
+    "id": "08_amgen_mle",
+    "category": "stretch",
+    "fit_min": 4,
+    "fit_max": 6,
+    "median": 5.4,
+    "spread": 0.3,
+    "grades": {
+      "gpt-6.1-terra": 5.5,
+      "gpt-5.4-mini": 5.4,
+      "gpt-4.1-mini": 5.2
+    },
+    "in_range": true,
+    "miss": 0.0,
+    "must_coverage": 0.62,
+    "cost_usd": 0.0413,
+    "seconds": 21.2
+  },
+  {
+    "id": "09_airwallex_sds_regulatory",
+    "category": "stretch",
+    "fit_min": 3,
+    "fit_max": 5,
+    "median": 5.0,
+    "spread": 0.6,
+    "grades": {
+      "gpt-6.1-terra": 5.0,
+      "gpt-5.4-mini": 4.4,
+      "gpt-4.1-mini": 5.0
+    },
+    "in_range": true,
+    "miss": 0.0,
+    "must_coverage": 0.75,
+    "cost_usd": 0.0353,
+    "seconds": 13.9
+  },
+  {
+    "id": "10_michaelpage_dataops",
+    "category": "poor",
+    "fit_min": 1,
+    "fit_max": 3,
+    "median": 4.8,
+    "spread": 1.2,
+    "grades": {
+      "gpt-6.1-terra": 4.0,
+      "gpt-5.4-mini": 4.8,
+      "gpt-4.1-mini": 5.2
+    },
+    "in_range": false,
+    "miss": 1.8,
+    "must_coverage": 0.5,
+    "cost_usd": 0.0379,
+    "seconds": 15.7
+  }
+]

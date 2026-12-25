@@ -19,6 +19,7 @@ class Base(DeclarativeBase):
 class Status(StrEnum):
     processing = "processing"
     drafted = "drafted"
+    needs_review = "needs_review"  # the run stopped early; the card holds what exists
     applied = "applied"
     assessment = "assessment"
     interview = "interview"
@@ -103,6 +104,8 @@ class ResumeVersion(Owned, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"))
     version: Mapped[int]
+    run_id: Mapped[int | None] = mapped_column(ForeignKey("runs.id"))
+    feedback_from: Mapped[int | None]  # the version this one rewrote
     resume: Mapped[dict[str, Any]]
     validation: Mapped[dict[str, Any] | None]
     passed: Mapped[bool] = mapped_column(default=False)
@@ -111,6 +114,7 @@ class ResumeVersion(Owned, Base):
     pdf_path: Mapped[str | None] = mapped_column(String(500))
     preview_path: Mapped[str | None] = mapped_column(String(500))
     page_count: Mapped[int | None]
+    pdf_check: Mapped[dict[str, Any] | None]
     is_best: Mapped[bool] = mapped_column(default=False)
     is_submitted: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(default=now)

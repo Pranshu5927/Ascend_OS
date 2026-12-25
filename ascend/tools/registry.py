@@ -76,6 +76,7 @@ class Registry:
         if tool.requires and (reason := tool.requires(state, args)):
             return Outcome(False, {"error": f"{name}: refused. {reason}"}, "refused")
 
+        state.attempts[name] += 1
         try:
             result = tool.run(args, state)
         except ToolError as e:

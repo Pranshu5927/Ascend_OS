@@ -22,6 +22,7 @@ class RunState:
     # Resume versions by number: {"resume": Resume, "validation": ..., "pdf": ..., "check": ..., "grades": ...}
     versions: dict[int, dict[str, Any]] = field(default_factory=dict)
     calls: Counter = field(default_factory=Counter)  # successful tool calls by name
+    attempts: Counter = field(default_factory=Counter)  # tool calls that passed their preconditions and ran
     cost_usd: float = 0.0
     cost_unknown: bool = False
     started: float = field(default_factory=time.monotonic)

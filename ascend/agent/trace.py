@@ -4,6 +4,7 @@ The API streams steps by reading new rows, so a page reload simply replays the r
 """
 
 import json
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -22,8 +23,9 @@ def start_run(kind: str, goal: str, job_id: int | None = None) -> int:
 
 
 class Tracer:
-    def __init__(self, run_id: int, log_dir: Path):
+    def __init__(self, run_id: int, log_dir: Path, listener: Callable[[dict], None] | None = None):
         self.run_id = run_id
+        self.listener = listener  # e.g. the CLI printing steps as they happen
         self.seq = 0
         log_dir.mkdir(parents=True, exist_ok=True)
         self.path = log_dir / f"run-{run_id}.jsonl"
@@ -43,8 +45,11 @@ class Tracer:
             run = s.get(Run, self.run_id)
             run.steps = self.seq
             s.commit()
-        self._jsonl({"kind": "step", "seq": self.seq, "type": type_, "tool": tool, "content": content,
-                     "latency_ms": latency_ms, "cost_usd": cost})
+        record = {"kind": "step", "seq": self.seq, "type": type_, "tool": tool, "content": content,
+                  "latency_ms": latency_ms, "cost_usd": cost}
+        self._jsonl(record)
+        if self.listener:
+            self.listener(record)
         return self.seq
 
     def recorder(self, state: RunState):

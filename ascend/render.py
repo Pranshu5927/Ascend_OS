@@ -95,6 +95,11 @@ def find_tectonic() -> str:
 
 
 def compile_pdf(latex: str) -> bytes:
+    return compile_with_log(latex)[0]
+
+
+def compile_with_log(latex: str) -> tuple[bytes, str]:
+    """Compile LaTeX; return the PDF and the LaTeX log (checked later for overfull lines)."""
     with tempfile.TemporaryDirectory(prefix="ascend-") as tmp:
         (Path(tmp) / "resume.tex").write_text(latex, encoding="utf-8")
         try:
@@ -112,11 +117,15 @@ def compile_pdf(latex: str) -> bytes:
         missing = sorted(set(re.findall(r"Missing character: There is no (\S+)", log)))
         if missing:  # LaTeX would silently leave these out of the PDF
             raise RenderError(f"The resume font has no glyph for: {' '.join(missing)}")
-        return (Path(tmp) / "resume.pdf").read_bytes()
+        return (Path(tmp) / "resume.pdf").read_bytes(), log
 
 
 def render(resume: Resume) -> bytes:
     return compile_pdf(to_latex(resume))
+
+
+def render_with_log(resume: Resume) -> tuple[bytes, str]:
+    return compile_with_log(to_latex(resume))
 
 
 def page_count(pdf: bytes) -> int:

@@ -1,0 +1,95 @@
+{
+  "title": "Choose the visual world for the Ascend OS dashboard",
+  "question": "The roll assigned the Assay Report. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Assay Report",
+      "kicker": "THE ROLL",
+      "lineage": "clinical laboratory reports and LIMS worklists",
+      "thesis": "Every job is a specimen: readings against reference ranges, replicates, flags, an accession number.",
+      "palette": ["#F6F7F7", "#15191D", "#C7CDD2", "#0D5C6B", "#B3261E", "#2149A0"],
+      "materials": ["report paper ruled in hairlines", "tabular figures", "H/L flag column"],
+      "viewport": "A worklist of specimens: accession no., role, readings (fit, resume, goal, salary) each beside its reference range and flag, sorted by consider score; Add specimen at top right.",
+      "risk": "Can read clinical and cold if the flags and ranges are styled timidly or the rules get heavy.",
+      "raised": [
+        {"from": "rw-lexicon-shoulder-and-plate", "raise": "Rank is carried by apparatus, not size: a better-verified job earns more readings, never a bigger card."},
+        {"from": "rw-timetable-slide-rack", "raise": "Two data type sizes only; rank by weight, case and reversal, never by scale."},
+        {"from": "operate-c-emission-line-rail", "raise": "Every state reads without color: filled, hollow, struck and dashed marks carry status; color only confirms."},
+        {"from": "japanese-high-density-web", "raise": "A strict hairline rule system with no whitespace inflation: fifteen specimens per screen."},
+        {"from": "vernacular-ephemera-cassette-j-card", "raise": "Capacity is a hard, visible limit: each resume shows its one-page fill gauge."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "The Lab Notebook",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Jupyter notebooks",
+      "thesis": "Each job is a notebook: the agent's steps as executed cells with In/Out, the card as the last output.",
+      "palette": ["#FFFFFF", "#F3F4F6", "#1F2328", "#E46E2E", "#3B5BA9"],
+      "materials": ["code cells", "execution counts", "rich outputs"],
+      "viewport": "Left: job notebooks list; right: the open notebook, cells numbered, newest output on top.",
+      "risk": "The most familiar choice for a data scientist; reads as a developer tool rather than a job tracker."
+    },
+    {
+      "id": "rw-lexicon-shoulder-and-plate", "label": "Lexicon Page", "verdict": "declined",
+      "lineage": "19th-century lexicons", "thesis": "Jobs as dictionary entries, colour only inside plates.",
+      "palette": ["#F3EBDD", "#1A1A1A", "#C8452B", "#2E5E9E"], "materials": ["engraving black", "bordered plates"],
+      "viewport": "Two tight columns of entries with guide words at the head.", "risk": "Ornate; slows scanning.",
+      "case": "Fuses poorly: a job hunt is not a reference book.", "kept": "Rank by apparatus, not size.",
+      "hero": "https://impeccable.style/worlds/cards/rw-lexicon-shoulder-and-plate-hero.webp"
+    },
+    {
+      "id": "vernacular-ephemera-cassette-j-card", "label": "Mixtape J-card", "verdict": "declined",
+      "lineage": "hand-lettered cassette inlays", "thesis": "Applications as a tracklist timed to fit.",
+      "palette": ["#FFFFFF", "#2A3F9D", "#9AA0A6", "#C8102E"], "materials": ["ballpoint", "lined inlay"],
+      "viewport": "Side A drafted, side B applied.", "risk": "Playful where trust is needed.",
+      "case": "Fuses poorly: wrong register for evidence.", "kept": "Capacity as a hard visible limit.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-cassette-j-card-hero.webp"
+    },
+    {
+      "id": "japanese-high-density-web", "label": "High-density mosaic", "verdict": "declined",
+      "lineage": "Japanese portal sites", "thesis": "Every job a boxed module in a packed mosaic.",
+      "palette": ["#FFFFFF", "#111111", "#D7000F", "#E5E5E5"], "materials": ["hairline boxes", "red tabs"],
+      "viewport": "Dozens of ruled modules tiling one screen.", "risk": "Noisy; red reads as alarm.",
+      "case": "Fuses partly: density fits, but modules hide the evidence.", "kept": "Strict hairline system, no whitespace inflation.",
+      "hero": "https://impeccable.style/worlds/cards/japanese-high-density-web-hero.webp"
+    },
+    {
+      "id": "rw-timetable-slide-rack", "label": "Timetable slide rack", "verdict": "declined",
+      "lineage": "1970s pocket airline timetables", "thesis": "One type size; rank by weight and reversal.",
+      "palette": ["#D9A92B", "#1E2226", "#F2EEDF", "#C8361F"], "materials": ["tinted glass", "raked panes"],
+      "viewport": "A raked rack of slides on a lit bed.", "risk": "Raked panes fight dense data.",
+      "case": "Fuses poorly: lateral travel suits few jobs.", "kept": "Rank by weight and case, not scale.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp"
+    },
+    {
+      "id": "brand-identity-canon-saville-catalog-sleeve", "label": "Factory catalogue", "verdict": "declined",
+      "lineage": "Factory Records sleeves", "thesis": "Every artifact a catalogue number on matte black.",
+      "palette": ["#0B0B0B", "#FFFFFF", "#E2B33C", "#3A7DC9"], "materials": ["matte black", "coded colour strips"],
+      "viewport": "A fac index on black.", "risk": "Codes hide meaning; graders must decode.",
+      "case": "Fuses poorly: hides the evidence it should show.", "kept": "Every artifact gets a number (accession, run, version).",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp"
+    },
+    {
+      "id": "operate-c-emission-line-rail", "label": "Emission-line rail", "verdict": "declined",
+      "lineage": "glass spectrograms", "thesis": "State as line form on one calibrated rail.",
+      "palette": ["#2B2E31", "#E9E4D8", "#F5C542", "#5FA8D3"], "materials": ["charcoal continuum", "hairline emission lines"],
+      "viewport": "One rail of ticks, the open job blooming above it.", "risk": "Abstract; scores become needles.",
+      "case": "Fuses partly: scientific, but less legible than lab flags.", "kept": "State without color: mark form carries status.",
+      "hero": "https://impeccable.style/worlds/cards/operate-c-emission-line-rail-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean SaaS job tracker: kanban columns by status, rounded cards, one blue accent.",
+    "palette": ["#FFFFFF", "#111827", "#2563EB", "#E5E7EB"],
+    "materials": ["clean grid", "rounded cards"],
+    "viewport": "Kanban columns (Drafted, Applied, Interview...) with score badges on each card.",
+    "risk": "Indistinguishable from every tracker by design."
+  },
+  "steer": true
+}

@@ -1,0 +1,75 @@
+{
+  "title": "Bolder hand for the Ascend OS dashboard",
+  "question": "Two re-rolls so far: if none fits, type in Steer what quality is missing (e.g. warmer, more color, more like a specific app).",
+  "options": [
+    {
+      "id": "ikeda-datamatics",
+      "label": "Datamatics Field",
+      "kicker": "THE ROLL",
+      "lineage": "Ryoji Ikeda's data installations",
+      "thesis": "Jobs as dense data columns in pure black and white; selecting one pulls its numbers into focus.",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["hairline barcode bars", "monospace tabular numerals", "full-frame inversion on select"],
+      "viewport": "A black field of job columns, each a barcode of its readings (fit, resume, goal, salary); the open job inverts to white with its numbers large.",
+      "risk": "Pure monochrome and strobe-adjacent energy can fight the calm-instrument tone; status must live in form, not color.",
+      "raised": [
+        {"from": "vernacular-ephemera-boarding-pass-and-gate-board", "raise": "Rows rerank in place when a score or status changes, and the changed row holds its mark until seen."}
+      ]
+    },
+    {
+      "id": "vernacular-ephemera-boarding-pass-and-gate-board", "label": "Gate Board & Boarding Pass", "verdict": "wins",
+      "lineage": "airport departure boards and boarding passes",
+      "thesis": "The dashboard is a departure board ranked by consider score; each job is a segmented boarding pass.",
+      "palette": ["#F4F4F2", "#141414", "#9EA3A8", "#F2B705"],
+      "materials": ["segmented pass with labeled fields", "tabular figures", "one alert color for changes"],
+      "viewport": "A ranked board: score, company, role, status, resume grade per row; a status change from email reranks the row in place and holds amber until seen. Opening a job shows its pass.",
+      "case": "Fuses cleanly: ranking, status changes and per-job segments map one to one; wins on clarity and recognition.",
+      "risk": "Travel metaphor can turn literal (planes, gates) if not kept to the board's grammar.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board-hero.webp"
+    },
+    {
+      "id": "notation-diagram-systems-orienteering-map", "label": "Orienteering Course", "verdict": "declined",
+      "lineage": "ISOM orienteering maps", "thesis": "The application pipeline as a purple course over fixed terrain.",
+      "palette": ["#FFFFFF", "#B0B83A", "#F7D44C", "#8C5A2B", "#A0329B"], "materials": ["contours", "control circles"],
+      "viewport": "A course of controls from posting to offer.", "risk": "Map literacy required.",
+      "case": "Fuses poorly: jobs are not positions on terrain.", "kept": "One reserved color for the active item.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-orienteering-map-hero.webp"
+    },
+    {
+      "id": "rw-manual-acetate-tab-board", "label": "Acetate Manual", "verdict": "declined",
+      "lineage": "boxed-software manuals", "thesis": "Sections as colored divider boards under acetate leaves.",
+      "palette": ["#E8E6E1", "#D96C2C", "#E8B923", "#2E7D6B", "#3346A8"], "materials": ["acetate leaves", "tab rail"],
+      "viewport": "A tab rail of statuses down the edge.", "risk": "Heavy color fights dense data.",
+      "case": "Fuses poorly: a manual, not a worklist.", "kept": "Two-frame 90 ms steps, no easing.",
+      "hero": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board-hero.webp"
+    },
+    {
+      "id": "crouwel-grid-specimen", "label": "Grid Specimen", "verdict": "declined",
+      "lineage": "Wim Crouwel posters", "thesis": "Scores drawn as monumental grid-built numerals.",
+      "palette": ["#FFFFFF", "#9FC3E7", "#111111", "#E6402F"], "materials": ["visible construction grid"],
+      "viewport": "A giant grid-built score per job.", "risk": "Monumental type wastes dense space.",
+      "case": "Fuses poorly: display type over data.", "kept": "The layout grid as visible structure.",
+      "hero": "https://impeccable.style/worlds/cards/crouwel-grid-specimen-hero.webp"
+    },
+    {
+      "id": "wayfinding-cartography-signage-terminal-yellow-wayfinding", "label": "Terminal Wayfinding", "verdict": "declined",
+      "lineage": "Schiphol airport signage", "thesis": "Each job's next action as a yellow overhead band.",
+      "palette": ["#FFCC00", "#111111", "#FFFFFF"], "materials": ["yellow panels", "pictograms"],
+      "viewport": "One band per job: next step and its deadline.", "risk": "Yellow everywhere is loud.",
+      "case": "Fuses partly: next-step clarity, but loud for daily use.", "kept": "Show only the next decision.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean job tracker at the craft level of Teal, Huntr and Linear.",
+    "palette": ["#FFFFFF", "#111827", "#4F46E5", "#E5E7EB"],
+    "materials": ["clean grid", "rounded cards", "status pills"],
+    "viewport": "Job cards sorted by score with status pills; side drawer for the agent run.",
+    "risk": "Indistinguishable from other trackers by design."
+  },
+  "steer": true
+}

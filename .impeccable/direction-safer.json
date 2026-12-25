@@ -1,0 +1,48 @@
+{
+  "title": "Choose the visual world for the Ascend OS dashboard (safer hand)",
+  "question": "Familiar directions, each executed at full craft. Pick one, take the category standard, or re-roll.",
+  "options": [
+    {
+      "id": "ci-checks",
+      "label": "Checks & Runs",
+      "lineage": "GitHub Actions / Vercel deployment dashboards",
+      "thesis": "Each job is a pipeline run: the resume passes checks (validate, render, one page, grade) like a build.",
+      "palette": ["#FFFFFF", "#F6F8FA", "#1F2328", "#D0D7DE", "#1A7F37", "#CF222E", "#9A6700"],
+      "materials": ["status checks list", "step logs with durations", "monospace run ids"],
+      "viewport": "A table of jobs with a row of check marks per job (scrape, match, rate, goals, salary, resume v3 ✓), score at right; clicking opens the run log.",
+      "risk": "Very familiar to engineers; the job hunt can feel like CI rather than a career decision."
+    },
+    {
+      "id": "preprint",
+      "label": "Annotated Brief",
+      "lineage": "research preprints with numbered citations",
+      "thesis": "Every claim carries a superscript citation to its evidence; the card reads like an abstract.",
+      "palette": ["#FFFFFF", "#202124", "#E8EAED", "#1A56A6", "#5F6368"],
+      "materials": ["serif-free text column", "numbered footnotes", "figure captions"],
+      "viewport": "A list of job abstracts (verdict sentence, three readings); the job page is a short paper with citations to experience ids and salary sources.",
+      "risk": "Reads beautifully but scans slower than a table when comparing many jobs."
+    },
+    {
+      "id": "working-papers",
+      "label": "Audit Working Papers",
+      "lineage": "accountants' working papers with tick marks",
+      "thesis": "Every figure is ticked as verified, cross-referenced to its source; the dashboard is the lead schedule.",
+      "palette": ["#FAFAF8", "#1C1F22", "#CDD3D6", "#2F6F4E", "#B03A2E"],
+      "materials": ["schedule tables", "tick and cross marks", "index references (A-1, B-2)"],
+      "viewport": "A lead schedule: one row per job with figures and tick marks; references like R-3 link to the resume version that supports it.",
+      "risk": "Tick-mark notation needs a legend; unfamiliar outside finance."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean job tracker at the craft level of Teal, Huntr and Linear: list or kanban, quiet cards, one accent.",
+    "palette": ["#FFFFFF", "#111827", "#4F46E5", "#E5E7EB"],
+    "materials": ["clean grid", "rounded cards", "status pills"],
+    "viewport": "Job cards sorted by score with status pills; side drawer for the agent run.",
+    "risk": "Indistinguishable from other trackers by design."
+  },
+  "steer": true
+}

@@ -1,0 +1,111 @@
+{
+  "run": {
+    "id": 4,
+    "kind": "job",
+    "goal": "Process job 3. The posting URL is https://www.grab.careers/en/jobs/744000162688899/data-scientist-analytics-financial-services-payments/. Analyse the fit, research the salary, produce a verified one-page resume and save the card.",
+    "status": "done",
+    "steps": 5,
+    "tokens_in": 2667,
+    "tokens_out": 143,
+    "cost_usd": 0.0022,
+    "started_at": "2026-12-25T14:04:54.441224",
+    "error": null,
+    "ended_at": "2026-12-25T14:05:06.345967"
+  },
+  "job": {
+    "id": 3,
+    "company": null,
+    "role": null,
+    "url": "https://www.grab.careers/en/jobs/744000162688899/data-scientist-analytics-financial-services-payments/",
+    "status": "failed",
+    "consider_score": null,
+    "recommendation": null,
+    "summary": null,
+    "flags": [],
+    "jd_text": null
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "type": "thought",
+      "tool": null,
+      "content": {
+        "text": "Read the job posting first."
+      },
+      "latency_ms": 3313,
+      "cost_usd": 0.00166
+    },
+    {
+      "seq": 2,
+      "type": "tool_call",
+      "tool": "scrape_job",
+      "content": {
+        "args": {
+          "url": "https://www.grab.careers/en/jobs/744000162688899/data-scientist-analytics-financial-services-payments/"
+        }
+      },
+      "latency_ms": null,
+      "cost_usd": null
+    },
+    {
+      "seq": 3,
+      "type": "tool_result",
+      "tool": "scrape_job",
+      "content": {
+        "ok": false,
+        "kind": "failed",
+        "error": "scrape_job failed: The page was not found (HTTP 404). The posting may have closed; check the link."
+      },
+      "latency_ms": null,
+      "cost_usd": null
+    },
+    {
+      "seq": 4,
+      "type": "thought",
+      "tool": null,
+      "content": {
+        "text": "The posting returned HTTP 404."
+      },
+      "latency_ms": 1846,
+      "cost_usd": 0.0005041000000000001
+    },
+    {
+      "seq": 5,
+      "type": "final",
+      "tool": null,
+      "content": {
+        "answer": "The job page could not be read. Please paste the job description text so I can continue."
+      },
+      "latency_ms": null,
+      "cost_usd": null
+    }
+  ],
+  "llm_calls": [
+    {
+      "step": 0,
+      "purpose": "job:step",
+      "model": "gpt-6.1-terra",
+      "tokens_in": 1285,
+      "tokens_out": 75,
+      "tokens_cached": 0,
+      "cost_usd": 0.00166,
+      "latency_ms": 3313,
+      "attempt": 1,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "step": 3,
+      "purpose": "job:step",
+      "model": "gpt-6.1-terra",
+      "tokens_in": 1382,
+      "tokens_out": 68,
+      "tokens_cached": 1282,
+      "cost_usd": 0.0005041000000000001,
+      "latency_ms": 1846,
+      "attempt": 1,
+      "valid": true,
+      "errors": []
+    }
+  ]
+}
